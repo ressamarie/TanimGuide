@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ask a Gardener | TanimGuide</title><link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="wrap"><a class="brand" href="home.html">TanimGuide</a><nav aria-label="Main navigation"><a href="home.html">Home</a><a href="index.html">Plants</a><a href="basics.html">Basics</a><a href="faq.html">FAQ</a><a href="sources.html">Sources</a><a href="ask.html">Ask</a></nav></div></header><main class="page-content"><div class="wrap"><section id="ask" class="ask">
+
+ <div class="wrap">
+
+  <div class="section-head"><h2>Ask a gardener</h2></div>
+
+  <p class="ask-intro">Stuck on a plant? Send the Sow Right team a question.</p>
+
+  <form id="askForm" class="ask-form" novalidate>
+
+   <div class="field">
+    <label for="fName">Name</label>
+    <input id="fName" name="name" type="text" autocomplete="name">
+    <small class="err" aria-live="polite"></small>
+   </div>
+
+   <div class="field">
+    <label for="fEmail">Email</label>
+    <input id="fEmail" name="email" type="email" autocomplete="email">
+    <small class="err" aria-live="polite"></small>
+   </div>
+
+   <div class="field">
+    <label for="fPlant">Plant</label>
+    <select id="fPlant" name="plant"><option value="">Choose a plant</option></select>
+    <small class="err" aria-live="polite"></small>
+   </div>
+
+   <div class="field wide">
+    <label for="fMsg">Your question <span class="chars" id="chars">0 / 300</span></label>
+    <textarea id="fMsg" name="message" rows="4" maxlength="300"></textarea>
+    <small class="err" aria-live="polite"></small>
+   </div>
+
+   <button type="submit" class="send">Send question</button>
+
+  </form>
+
+  <div class="thanks" id="thanks" role="status" hidden></div>
+
+ </div>
+
+</section></div></main><footer><div class="wrap">TanimGuide is a starter guide. Timing and varieties vary by climate, so check your local growing calendar and the linked references.</div><div class="wrap"><p class="copyright">© Sow Right 2026</p><p class="members">Benignos | Martisano | Enoc</p></div></footer><script src="plants-data.js"></script><script src="jquery-3.7.1.min.js"></script><script src="jquery-features.js"></script></body></html>

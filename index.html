@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<!-- =====================================================
+
+     PAGE MAP
+
+     1. HEAD     : title, fonts, CSS
+
+     2. BODY     : header > hero > plants > basics > sources > footer > popup
+
+     3. SCRIPT   : data > setup > functions > events
+
+     ===================================================== -->
+
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Plant Guides | TanimGuide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="style.css">
+
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+<!-- ===== HTML 1. HEADER (brand + nav links) ===== -->
+
+<header class="top">
+
+ <div class="wrap">
+
+  <a class="brand" href="home.html">TanimGuide</a>
+
+  <nav aria-label="Main navigation">
+   <a href="home.html">Home</a>
+
+   <a href="index.html">Plants</a>
+
+   <a href="basics.html">Basics</a>
+
+   <a href="faq.html">FAQ</a>
+
+   <a href="sources.html">Sources</a>
+
+   <a href="ask.html">Ask</a>
+
+  </nav>
+
+ </div>
+
+</header>
+
+
+
+
+
+<!-- ===== HTML 2. HERO (headline + search bar) ===== -->
+
+<div class="hero">
+
+ <div class="wrap">
+
+  <h1>Learn to grow, one plant at a time</h1>
+
+  <p>Look up a plant, see how deep and how far apart to sow it, and follow the planting steps from seed to harvest.</p>
+
+  <form class="search" role="search" onsubmit="event.preventDefault();document.getElementById('plants').scrollIntoView()">
+
+   <input id="q" type="search" placeholder="Search plants, e.g. tomato" aria-label="Search plants">
+
+   <button type="submit">Search</button>
+
+  </form>
+
+ </div>
+
+ <div class="rows" aria-hidden="true"></div> <!-- decorative yellow stripes -->
+
+</div>
+
+
+
+
+
+<main>
+
+
+
+<!-- ===== HTML 2.5 FEATURED CAROUSEL (jQuery feature 1 — slides built by jquery-features.js) ===== -->
+
+<section id="featured" class="featured">
+
+ <div class="wrap">
+
+  <div class="section-head"><h2>Featured plants</h2></div>
+
+  <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured plants">
+
+   <div class="c-track" id="cTrack"></div>
+
+   <button class="c-btn c-prev" id="cPrev" aria-label="Previous plant">&#10094;</button>
+
+   <button class="c-btn c-next" id="cNext" aria-label="Next plant">&#10095;</button>
+
+   <div class="c-dots" id="cDots" role="group" aria-label="Choose a slide"></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!-- ===== HTML 3. PLANTS (filter chips + cards, filled by JavaScript) ===== -->
+
+<section id="plants">
+
+ <div class="wrap">
+
+  <div class="section-head">
+
+   <h2>Plant guides</h2>
+
+   <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p> <!-- jQuery feature 4: live result counter -->
+
+  <div class="grid" id="grid"></div>
+
+ </div>
+
+</section>
+
+
+
+
+
+<!-- ===== HTML 4. BASICS (4 columns) ===== -->
+
+
+
+
+
+
+<!-- ===== HTML 4.5 FAQ ACCORDION (jQuery feature 2 — show/hide answers) ===== -->
+
+
+
+
+
+
+<!-- ===== HTML 5. SOURCES (3 columns) ===== -->
+
+
+
+
+
+
+<!-- ===== HTML 5.5 ASK A GARDENER FORM (jQuery feature 3 — form validation) ===== -->
+
+
+
+
+</main>
+
+
+
+
+
+<!-- ===== HTML 6. FOOTER ===== -->
+
+<footer>
+
+ <div class="wrap">TanimGuide is a starter guide. Timing and varieties vary by climate, so check your local growing calendar and the linked references.</div>
+
+ <hr>
+
+ <div class="wrap">References:</div> <br>&#x20;
+
+ <div class="wrap foot">
+   <a href="https://extension.umd.edu/resource/growing-tomatoes-home-garden/" class="tomato">Tomato</a>  |
+   <a href="https://extension.umd.edu/resources/yard-garden/vegetables/carrots" class="carrot">Carrot</a>     | 
+   <a href="https://extension.umd.edu/resource/herbs-home-garden" class="basil">Basil</a> |
+   <a href="https://yardandgarden.extension.iastate.edu/how-to/growing-sweet-corn-home-garden" class="corn">Corn</a>    |
+   <a href="https://lancaster.unl.edu/planting-seed-potatoes/" class="potato">Potato</a>  |
+   <a href="https://extension.umd.edu/resource/growing-peppers-home-garden/" class="chili">Chili Pepper</a>   |
+   <a href="https://fieldreport.caes.uga.edu/publications/C1121/growing-sunflowers-in-the-home-garden/" class="Sunflower">Sunflower</a>
+</div>
+<div class="wrap">
+     <p class="copyright">©Sow Right 2026</p>
+</div>
+<div class="wrap">
+     <p class="members">Benignos | Martisano | Enoc</p>
+</div>
+</footer>
+
+
+
+
+
+<!-- ===== HTML 7. POPUP GUIDE (empty; JavaScript fills it when a card is clicked) ===== -->
+
+<dialog id="dlg" aria-labelledby="dTitle">
+
+ <div class="d-head">
+
+  <div><h2 id="dTitle"></h2><div class="kind" id="dKind"></div></div>
+
+  <button class="close" id="close" aria-label="Close guide">&times;</button>
+
+ </div>
+
+ <div class="d-body" id="dBody"></div>
+
+</dialog>
+
+
+
+
+
+<!-- ===== jQuery feature 5: back-to-top button ===== -->
+
+<button id="toTop" class="to-top" aria-label="Back to top">&#8679;</button>
+
+
+
+<script src="plants-data.js" defer></script>
+<script src="script.js" defer></script>
+
+<script src="jquery-3.7.1.min.js" defer></script>      <!-- jQuery library (saved locally, works offline) -->
+
+<script src="jquery-features.js" defer></script>          <!-- Enoc: JavaScript & jQuery features -->
+
+
+
+
+
+</body>
+
+</html>
+
+
+
